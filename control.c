@@ -4,7 +4,7 @@
 
 typedef struct
 {
-    int codigo;
+    char codigo[20];
     char nombre[40];
     char marca[20];
     char responsable[40];
@@ -12,12 +12,48 @@ typedef struct
     float precio;
 } Equipo;
 
-int main()
-{
+void registrarEquipo() {
+    FILE *archivo = fopen("equipos.txt", "a"); 
+    if (archivo == NULL) {
+        printf("\nError al abrir el archivo.\n");
+        printf("Presione Enter para continuar...");
+        fflush(stdin); getchar();
+        return;
+    }
+
+    Equipo e;
+    printf("\n--- Registrar Nuevo Equipo ---\n");
+    printf("Ingrese codigo: ");
+    scanf("%d", &e.codigo);
+    
+    printf("Ingrese nombre del equipo: ");
+    fflush(stdin); 
+    gets(e.nombre);
+    
+    printf("Ingrese marca del equipo: ");
+    gets(e.marca);
+    
+    printf("Ingrese el nombre responsable del equipo: ");
+    gets(e.responsable);
+    
+    printf("Ingrese estado del equipo: ");
+    gets(e.estado);
+    
+    printf("Ingrese precio del equipo: Q. ");
+    scanf("%f", &e.precio);
+    fprintf(archivo, "%d;%s;%s;%s;%s;%.2f\n", e.codigo, e.nombre, e.marca, e.responsable, e.estado, e.precio);
+    fclose(archivo);
+
+    printf("\nEquipo registrado con exito en el archivo\n");
+    printf("Presione Enter para continuar...");
+    fflush(stdin); 
+    getchar();
+}
+
+int main(){
     int opcion;
 
-    do
-    {
+    do {
         system("cls");
         printf("--- Sistema de Control de Equipos ---\n");
         printf("1. Registrar equipo\n");
@@ -29,32 +65,20 @@ int main()
         printf("Seleccione una opcion: ");
         scanf("%d", &opcion);
 
-        switch (opcion)
-        {
-        case 1:
-            registrarEquipo();
-            break;
-        case 2:
-            mostrarEquipos();
-            break;
-        case 3:
-            buscarEquipo();
-            break;
-        case 4:
-            modificarEquipo();
-            break;
-        case 5:
-            eliminarEquipo();
-            break;
-        case 6:
-            printf("\nSCerrando el sistema...\n");
-            break;
-        default:
-            printf("\nOpcion no valida. Seleccione unicamente del 1 al 6");
-            fflush(stdin);
-            getchar();
+        switch(opcion) {
+            case 1: registrarEquipo(); break;
+            case 2: mostrarEquipos(); break;
+            case 3: buscarEquipo(); break;
+            case 4: modificarEquipo(); break;
+            case 5: eliminarEquipo(); break;
+            case 6: 
+                printf("\nSCerrando el sistema...\n"); 
+                break;
+            default: 
+                printf("\nOpcion no valida. Seleccione unicamente del 1 al 6");
+                fflush(stdin); getchar();
         }
-    } while (opcion != 6);
+    } while(opcion != 6);
 
     return 0;
 }
