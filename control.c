@@ -1,3 +1,10 @@
+/*
+Intecap
+Curso: Desarrollador Junior
+Nombre: Fabricio Garcia
+Proyecto: SistemaControlEquipos
+Fecha: 15-06-26
+*/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
