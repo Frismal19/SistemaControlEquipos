@@ -53,6 +53,48 @@ void registrarEquipo()
     getchar();
 }
 
+void mostrarEquipos()
+{
+    FILE *archivo = fopen("equipos.txt", "r");
+    if (archivo == NULL)
+    {
+        printf("\nNo hay equipos registrados aun o no existen en los archivos\n");
+        printf("Presione Enter para continuar...");
+        fflush(stdin);
+        getchar();
+        return;
+    }
+
+    Equipo e;
+    int contador = 0;
+
+    printf("\n----- EQUIPOS REGISTRADOS -----\n");
+    printf("%-8s %-20s %-15s %-20s %-12s %-10s\n", "CODIGO", "NOMBRE", "MARCA", "RESPONSABLE", "ESTADO", "PRECIO");
+    printf("-------------------------------------------------------------------------------------------\n");
+
+    while (fscanf(archivo, "%d;[^;\n];[^;\n];[^;\n];[^;\n];%f\n",
+                  &e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
+    {
+        printf("%-8d %-20s %-15s %-20s %-12s Q%-9.2f\n", e.codigo, e.nombre, e.marca, e.responsable, e.estado, e.precio);
+        contador++;
+    }
+    fclose(archivo);
+
+    if (contador == 0)
+    {
+        printf("El archivo esta vacio\n");
+    }
+    else
+    {
+        printf("-------------------------------------------------------------------------------------------\n");
+        printf("Total de equipos encontrados: %d\n", contador);
+    }
+
+    printf("\nPresione Enter para continuar...");
+    fflush(stdin);
+    getchar();
+}
+
 void buscarEquipo()
 {
     FILE *archivo = fopen("equipos.txt", "r");
