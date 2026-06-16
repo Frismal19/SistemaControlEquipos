@@ -18,6 +18,8 @@ Actividad de Colaboración
 Nombre del Compañero: Pablo Monroy
 Repositorio Incorporado: SistemaInventarioGit (https://github.com/pablo-monroy/SistemaInventarioGit/tree/main)
 
+Esta integración tiene como finalidad simular un flujo de trabajo profesional en un grupo de desarrollo de software. En proyectos reales, ls desarrolladores trabajan en equipo, incluso si estan a kilómetros de distancia, por lo que necesitan estar conectados entre repositorios para agregar código, compartir herramientas y hacer pruebas en tiempo real que permiten vigilar la estructura del código, lo que facilita el intercambio de datos mediante el control de versiones Git
+
 Tecnologías Utilizadas
 Lenguaje: C Estándar
 Control de Versiones: Git & GitHub
