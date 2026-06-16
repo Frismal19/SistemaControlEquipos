@@ -1,0 +1,9 @@
+# Ejecutables compilados
+*.exe
+*.out
+
+# Archivos temporales del sistema
+temporal.txt
+*.o
+*.obj
+.vscode/
