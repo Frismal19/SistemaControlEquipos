@@ -2,18 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct
-{
-    char codigo[20];
+struct Equipo{
+    int codigo;
     char nombre[40];
     char marca[20];
     char responsable[40];
     char estado[20];
     float precio;
-} Equipo;
+};
 
-void registrarEquipo()
-{
+void registrarEquipo(){
     FILE *archivo = fopen("equipos.txt", "a");
     if (archivo == NULL)
     {
@@ -24,7 +22,7 @@ void registrarEquipo()
         return;
     }
 
-    Equipo e;
+    struct Equipo e;
     printf("\n--- Registrar Nuevo Equipo ---\n");
     printf("Ingrese codigo: ");
     scanf("%d", &e.codigo);
@@ -44,6 +42,7 @@ void registrarEquipo()
 
     printf("Ingrese precio del equipo: Q. ");
     scanf("%f", &e.precio);
+    
     fprintf(archivo, "%d;%s;%s;%s;%s;%.2f\n", e.codigo, e.nombre, e.marca, e.responsable, e.estado, e.precio);
     fclose(archivo);
 
@@ -53,8 +52,7 @@ void registrarEquipo()
     getchar();
 }
 
-void mostrarEquipos()
-{
+void mostrarEquipos(){
     FILE *archivo = fopen("equipos.txt", "r");
     if (archivo == NULL)
     {
@@ -65,15 +63,14 @@ void mostrarEquipos()
         return;
     }
 
-    Equipo e;
+    struct Equipo e;
     int contador = 0;
 
     printf("\n----- EQUIPOS REGISTRADOS -----\n");
     printf("%-8s %-20s %-15s %-20s %-12s %-10s\n", "CODIGO", "NOMBRE", "MARCA", "RESPONSABLE", "ESTADO", "PRECIO");
     printf("-------------------------------------------------------------------------------------------\n");
 
-    while (fscanf(archivo, "%d;[^;\n];[^;\n];[^;\n];[^;\n];%f\n",
-                  &e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
+    while (fscanf(archivo, "%d;%[^;\n];%[^;\n];%[^;\n];%[^;\n];%f\n",&e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
     {
         printf("%-8d %-20s %-15s %-20s %-12s Q%-9.2f\n", e.codigo, e.nombre, e.marca, e.responsable, e.estado, e.precio);
         contador++;
@@ -95,8 +92,7 @@ void mostrarEquipos()
     getchar();
 }
 
-void buscarEquipo()
-{
+void buscarEquipo(){
     FILE *archivo = fopen("equipos.txt", "r");
     if (archivo == NULL)
     {
@@ -109,14 +105,13 @@ void buscarEquipo()
 
     int codigoBuscar;
     int encontrado = 0;
-    Equipo e;
+    struct Equipo e;
 
     printf("\n--- Buscar Equipo por Codigo ---\n");
     printf("Ingrese el codigo a buscar: ");
     scanf("%d", &codigoBuscar);
 
-    while (fscanf(archivo, "%d;[^;\n];[^;\n];[^;\n];[^;\n];%f\n",
-                  &e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
+    while (fscanf(archivo, "%d;%[^;\n];%[^;\n];%[^;\n];%[^;\n];%f\n",&e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
     {
         if (e.codigo == codigoBuscar)
         {
@@ -143,8 +138,7 @@ void buscarEquipo()
     getchar();
 }
 
-void modificarEquipo()
-{
+void modificarEquipo(){
     FILE *archivo = fopen("equipos.txt", "r");
     FILE *temporal = fopen("temporal.txt", "w");
 
@@ -161,16 +155,14 @@ void modificarEquipo()
 
     int modificarCodigo;
     int encontrado = 0;
-    Equipo e;
+    struct Equipo e;
 
     printf("\n--- Modificar Informacion de Equipo ---\n");
     printf("Ingrese el codigo del equipo que desea modificar: ");
     scanf("%d", &modificarCodigo);
 
-    while (fscanf(archivo, "%d;[^;\n];[^;\n];[^;\n];[^;\n];%f\n",
-                  &e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
+    while (fscanf(archivo, "%d;%[^;\n];%[^;\n];%[^;\n];%[^;\n];%f\n",&e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
     {
-
         if (e.codigo == modificarCodigo)
         {
             encontrado = 1;
@@ -202,12 +194,9 @@ void modificarEquipo()
     remove("equipos.txt");
     rename("temporal.txt", "equipos.txt");
 
-    if (encontrado)
-    {
+    if (encontrado){
         printf("\nInformacion actualizada con exito\n");
-    }
-    else
-    {
+    }else{
         printf("\nEl equipo con el codigo %d no existe\n", modificarCodigo);
     }
     printf("Presione Enter para continuar...");
@@ -215,12 +204,57 @@ void modificarEquipo()
     getchar();
 }
 
-int main()
-{
+void eliminarEquipo() {
+    FILE *archivo = fopen("equipos.txt", "r");
+    FILE *temporal = fopen("temporal.txt", "w");
+
+    if (archivo == NULL) {
+        printf("\nNo hay equipos registrados aun\n");
+        printf("Presione Enter para continuar...");
+        fflush(stdin); getchar();
+        if (temporal != NULL) fclose(temporal);
+        return;
+    }
+
+    int codigoEliminar;
+    int encontrado = 0;
+    struct Equipo e;
+
+    printf("\n--- Eliminar Registro de Equipo ---\n");
+    printf("Ingrese el codigo del equipo a eliminar: ");
+    scanf("%d", &codigoEliminar);
+
+    while (fscanf(archivo, "%d;%[^;\n];%[^;\n];%[^;\n];%[^;\n];%f\n", 
+           &e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF) {
+        
+        if (e.codigo != codigoEliminar) {
+            fprintf(temporal, "%d;%s;%s;%s;%s;%.2f\n", e.codigo, e.nombre, e.marca, e.responsable, e.estado, e.precio);
+        } else {
+            encontrado = 1;
+        }
+    }
+
+    fclose(archivo);
+    fclose(temporal);
+
+    remove("equipos.txt");
+    rename("temporal.txt", "equipos.txt");
+
+    if (encontrado) {
+        printf("\nEquipo eliminado correctamente del sistema\n");
+    } else {
+        printf("\nEl equipo con el codigo %d no existe\n", codigoEliminar);
+    }
+
+    printf("Presione Enter para continuar...");
+    fflush(stdin); 
+    getchar();
+}
+
+int main(){
     int opcion;
 
-    do
-    {
+    do{
         system("cls");
         printf("--- Sistema de Control de Equipos ---\n");
         printf("1. Registrar equipo\n");
@@ -235,27 +269,28 @@ int main()
         switch (opcion)
         {
         case 1:
-            registrarEquipo();
-            break;
+        registrarEquipo();
+        break;
         case 2:
-            mostrarEquipos();
-            break;
+        mostrarEquipos();
+        break;
         case 3:
-            buscarEquipo();
-            break;
+        buscarEquipo();
+        break;
         case 4:
-            modificarEquipo();
-            break;
+        modificarEquipo();
+        break;
         case 5:
-            eliminarEquipo();
-            break;
+        eliminarEquipo();
+        break;
         case 6:
-            printf("\nSCerrando el sistema...\n");
-            break;
+        printf("\nCerrando el sistema...\n");
+        break;
         default:
-            printf("\nOpcion no valida. Seleccione unicamente del 1 al 6");
-            fflush(stdin);
-            getchar();
+        printf("\nOpcion no valida. Seleccione unicamente del 1 al 6\n");
+        printf("Presione Enter para continuar...");
+        fflush(stdin);
+        getchar();
         }
     } while (opcion != 6);
 
