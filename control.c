@@ -143,6 +143,78 @@ void buscarEquipo()
     getchar();
 }
 
+void modificarEquipo()
+{
+    FILE *archivo = fopen("equipos.txt", "r");
+    FILE *temporal = fopen("temporal.txt", "w");
+
+    if (archivo == NULL)
+    {
+        printf("\nNo hay equipos registrados aun\n");
+        printf("Presione Enter para continuar...");
+        fflush(stdin);
+        getchar();
+        if (temporal != NULL)
+            fclose(temporal);
+        return;
+    }
+
+    int modificarCodigo;
+    int encontrado = 0;
+    Equipo e;
+
+    printf("\n--- Modificar Informacion de Equipo ---\n");
+    printf("Ingrese el codigo del equipo que desea modificar: ");
+    scanf("%d", &modificarCodigo);
+
+    while (fscanf(archivo, "%d;[^;\n];[^;\n];[^;\n];[^;\n];%f\n",
+                  &e.codigo, e.nombre, e.marca, e.responsable, e.estado, &e.precio) != EOF)
+    {
+
+        if (e.codigo == modificarCodigo)
+        {
+            encontrado = 1;
+            printf("\nEquipo encontrado actual\nNombre: %s\n", e.nombre);
+            printf("\n--- Ingrese los nuevos datos ---\n");
+
+            printf("Nuevo nombre del equipo: ");
+            fflush(stdin);
+            gets(e.nombre);
+
+            printf("Nueva marca: ");
+            gets(e.marca);
+
+            printf("Nuevo responsable asignado: ");
+            gets(e.responsable);
+
+            printf("Nuevo estado del equipo: ");
+            gets(e.estado);
+
+            printf("Nuevo precio: ");
+            scanf("%f", &e.precio);
+        }
+        fprintf(temporal, "%d;%s;%s;%s;%s;%.2f\n", e.codigo, e.nombre, e.marca, e.responsable, e.estado, e.precio);
+    }
+
+    fclose(archivo);
+    fclose(temporal);
+
+    remove("equipos.txt");
+    rename("temporal.txt", "equipos.txt");
+
+    if (encontrado)
+    {
+        printf("\nInformacion actualizada con exito\n");
+    }
+    else
+    {
+        printf("\nEl equipo con el codigo %d no existe\n", modificarCodigo);
+    }
+    printf("Presione Enter para continuar...");
+    fflush(stdin);
+    getchar();
+}
+
 int main()
 {
     int opcion;
