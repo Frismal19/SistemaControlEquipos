@@ -14,6 +14,10 @@ Funcionalidades Incluidas
 -Modificar Información: Permite actualizar los campos de un registro existente.
 -Eliminar Equipo: Remueve dispositivos del sistema de manera segura usando archivos temporales.
 
+Actividad de Colaboración
+Nombre del Compañero: Pablo Monroy
+Repositorio Incorporado: SistemaInventarioGit (https://github.com/pablo-monroy/SistemaInventarioGit/tree/main)
+
 Tecnologías Utilizadas
 Lenguaje: C Estándar
 Control de Versiones: Git & GitHub
